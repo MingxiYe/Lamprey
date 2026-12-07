@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" role="img"
+     aria-label="Results on our private held-out benchmark: +17 points with the teacher in the loop; +6 points after one Lamprey round with no teacher at test time">
+  <defs>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <marker id="head" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M2 2L10 6L2 10" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}</style>
+  <rect width="1400" height="520" fill="#ffffff"/>
+  <text x="40" y="60" font-size="30" font-weight="800" fill="#1d1f2b">Results on our private held-out benchmark</text>
+  <text x="40" y="94" font-size="17" fill="#5c6072">Gain in mean task score over the base 27B student · tasks never used for training</text>
+
+  <!-- card 1: teacher in the loop -->
+  <rect x="40" y="128" width="560" height="340" rx="22" fill="#f5f2ff" stroke="#ddd3ff" stroke-width="1.5"/>
+  <text x="74" y="172" font-size="13" font-weight="800" fill="#7c5cff" letter-spacing="1.6">DURING ROLLOUTS</text>
+  <text x="74" y="206" font-size="23" font-weight="700" fill="#1d1f2b">Student + teacher in the loop</text>
+  <text x="68" y="336" font-size="128" font-weight="800" fill="#7c5cff" letter-spacing="-3">+17</text>
+  <text x="294" y="336" font-size="30" font-weight="700" fill="#7c5cff">pts</text>
+  <text x="74" y="386" font-size="16" fill="#5c6072">Same student, same tasks. The teacher only whispers every</text>
+  <text x="74" y="410" font-size="16" fill="#5c6072">few turns; the student still writes every action.</text>
+  <rect x="74" y="428" width="292" height="26" rx="13" fill="#ebe5ff"/>
+  <text x="90" y="446" font-size="14" font-weight="600" fill="#5b3fe0">This is what the training data captures</text>
+
+  <!-- arrow: SFT -->
+  <text x="700" y="262" font-size="15" font-weight="700" fill="#1d1f2b" text-anchor="middle">plain SFT on the</text>
+  <text x="700" y="282" font-size="15" font-weight="700" fill="#1d1f2b" text-anchor="middle">student's own runs</text>
+  <path d="M616 304 C 660 334, 740 334, 782 304" fill="none" stroke="url(#flow)" stroke-width="3" stroke-linecap="round" marker-end="url(#head)"/>
+
+  <!-- card 2: after one round -->
+  <rect x="800" y="128" width="560" height="340" rx="22" fill="#ecf8f6" stroke="#c4e8e2" stroke-width="1.5"/>
+  <text x="834" y="172" font-size="13" font-weight="800" fill="#0d9488" letter-spacing="1.6">AT TEST TIME, NO TEACHER</text>
+  <text x="834" y="206" font-size="23" font-weight="700" fill="#1d1f2b">After one Lamprey round</text>
+  <text x="828" y="336" font-size="128" font-weight="800" fill="#0d9488" letter-spacing="-3">+6</text>
+  <text x="982" y="336" font-size="30" font-weight="700" fill="#0d9488">pts</text>
+  <text x="834" y="386" font-size="16" fill="#5c6072">On tasks it never trained on. Part of the teacher's</text>
+  <text x="834" y="410" font-size="16" fill="#5c6072">gain now shows up without the teacher.</text>
+  <rect x="834" y="428" width="252" height="26" rx="13" fill="#d8f0ec"/>
+  <text x="850" y="446" font-size="14" font-weight="600" fill="#0b7a70">And the loop can run again</text>
+
+  <text x="40" y="502" font-size="13" fill="#8a8ea0">pts = points of mean task score (0–100).</text>
+</svg>

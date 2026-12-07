@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-label="Lamprey: teacher-guided on-policy self-improvement">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#85899a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="loop-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#7c5cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="1400" height="620" fill="#ffffff"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#1d1f2b">
+    <text x="30" y="51" font-size="25" font-weight="700">Lamprey: teacher-guided on-policy self-improvement</text>
+    <path d="M324 303H336" stroke="#85899a" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <path d="M814 303H826" stroke="#85899a" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1100 303H1112" stroke="#85899a" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+    <rect x="30" y="92" width="294" height="414" rx="18" fill="#ffffff" stroke="#e4e4ea" stroke-width="1.5"/>
+    <circle cx="59" cy="124" r="13" fill="#e6f4f2" stroke="#0d9488" stroke-width="1.3"/>
+    <text x="59" y="129" font-size="13" font-weight="700" text-anchor="middle" fill="#0d9488">1</text>
+    <text x="82" y="131" font-size="19" font-weight="700">Rollout</text>
+    <text x="51" y="163" font-size="13" fill="#5c6072">the student agent works on real tasks</text>
+    <text x="51" y="181" font-size="13" fill="#5c6072">in sandboxes</text>
+    <rect x="51" y="207" width="252" height="54" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="177" y="240" text-anchor="middle" font-size="15" font-weight="600">Agent (Claude Code)</text>
+    <path d="M177 261V282" fill="none" stroke="#85899a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="51" y="288" width="252" height="54" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="177" y="321" text-anchor="middle" font-size="15" font-weight="600">Lamprey proxy</text>
+    <path d="M177 342V363" fill="none" stroke="#85899a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="51" y="369" width="252" height="54" rx="11" fill="#e6f4f2" stroke="#a8d9d3"/>
+    <text x="177" y="402" text-anchor="middle" font-size="15" font-weight="600" fill="#0d9488">Student model (vLLM)</text>
+    <text x="177" y="448" font-size="12.3" text-anchor="middle" fill="#5c6072">normal turns pass straight through</text>
+    <rect x="106" y="456" width="142" height="31" rx="15.5" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="177" y="476" font-size="12.5" text-anchor="middle" fill="#5c6072">pass-through</text>
+
+    <rect x="340" y="92" width="474" height="414" rx="18" fill="#ffffff" stroke="#e4e4ea" stroke-width="1.5"/>
+    <circle cx="369" cy="124" r="13" fill="#efeaff" stroke="#7c5cff" stroke-width="1.3"/>
+    <text x="369" y="129" font-size="13" font-weight="700" text-anchor="middle" fill="#7c5cff">2</text>
+    <text x="392" y="131" font-size="19" font-weight="700">Teacher steps in</text>
+    <rect x="360" y="153" width="434" height="45" rx="10" fill="#efeaff" stroke="#cfc2ff"/>
+    <text x="577" y="181" font-size="14.5" font-weight="600" fill="#6244e3" text-anchor="middle">Teacher (any chat API)</text>
+    <path d="M577 198V214" fill="none" stroke="#7c5cff" stroke-width="1.5" marker-end="url(#loop-arrow)"/>
+    <rect x="468" y="222" width="218" height="39" rx="10" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="577" y="247" font-size="14" font-weight="600" text-anchor="middle">proxy holds the turn</text>
+    <text x="359" y="287" font-size="12.6" fill="#5c6072">every N turns: review the run; if the student is stuck,</text>
+    <text x="359" y="305" font-size="12.6" fill="#5c6072">write a short hint in the student's own voice</text>
+    <rect x="358" y="322" width="438" height="134" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="372" y="344" font-size="12.5" fill="#0d9488">...rerun the same input once more?</text>
+    <rect x="368" y="352" width="418" height="58" rx="7" fill="#efeaff"/>
+    <text x="377" y="370" font-size="12.1" fill="#6244e3">Wait - the target keeps rejecting it. I should dump the exact</text>
+    <text x="377" y="388" font-size="12.1" fill="#6244e3">bytes I send and check my own encoder first.</text>
+    <text x="372" y="432" font-size="12.5" fill="#0d9488">Let me write a small decoder for my output...</text>
+    <text x="359" y="479" font-size="12.3" fill="#5c6072">the student continues from the hint and picks every action itself</text>
+
+    <rect x="830" y="92" width="270" height="414" rx="18" fill="#ffffff" stroke="#e4e4ea" stroke-width="1.5"/>
+    <circle cx="859" cy="124" r="13" fill="#f7f7fa" stroke="#85899a" stroke-width="1.3"/>
+    <text x="859" y="129" font-size="13" font-weight="700" text-anchor="middle" fill="#5c6072">3</text>
+    <text x="882" y="131" font-size="19" font-weight="700">Record</text>
+    <rect x="850" y="172" width="230" height="75" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="965" y="202" font-size="13.2" font-weight="600" text-anchor="middle">exact request +</text>
+    <text x="965" y="223" font-size="13.2" font-weight="600" text-anchor="middle">the turn the agent received</text>
+    <path d="M965 247V276" fill="none" stroke="#85899a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <g stroke-width="0">
+      <rect x="850" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="866" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="882" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="898" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="914" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="930" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="946" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="962" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="978" y="295" width="14" height="14" rx="2" fill="#7c5cff"/><rect x="994" y="295" width="14" height="14" rx="2" fill="#7c5cff"/><rect x="1010" y="295" width="14" height="14" rx="2" fill="#7c5cff"/><rect x="1026" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="1042" y="295" width="14" height="14" rx="2" fill="#0d9488"/><rect x="1058" y="295" width="14" height="14" rx="2" fill="#0d9488"/>
+    </g>
+    <path d="M895 319V338 M1000 319V375" stroke="#b3b5c0" stroke-width="1.1"/>
+    <text x="895" y="355" font-size="12.7" fill="#0d9488" text-anchor="middle">mostly student tokens</text>
+    <text x="1000" y="393" font-size="12.7" fill="#7c5cff" text-anchor="middle">teacher hint span</text>
+
+    <rect x="1116" y="92" width="254" height="414" rx="18" fill="#ffffff" stroke="#e4e4ea" stroke-width="1.5"/>
+    <circle cx="1145" cy="124" r="13" fill="#f7f7fa" stroke="#85899a" stroke-width="1.3"/>
+    <text x="1145" y="129" font-size="13" font-weight="700" text-anchor="middle" fill="#5c6072">4</text>
+    <text x="1168" y="131" font-size="19" font-weight="700">Train</text>
+    <rect x="1136" y="202" width="214" height="84" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="1243" y="238" font-size="15" font-weight="600" text-anchor="middle">plain SFT,</text>
+    <text x="1243" y="259" font-size="15" font-weight="600" text-anchor="middle">weighted spans</text>
+    <text x="1243" y="318" font-size="12" fill="#5c6072" text-anchor="middle">27B x 256K context</text>
+    <text x="1243" y="336" font-size="12" fill="#5c6072" text-anchor="middle">on one 8xH800 node</text>
+    <path d="M1243 351V379" fill="none" stroke="#85899a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="1136" y="389" width="214" height="54" rx="11" fill="#e6f4f2" stroke="#a8d9d3"/>
+    <text x="1243" y="422" font-size="14.5" font-weight="600" fill="#0d9488" text-anchor="middle">Student, round k+1</text>
+
+    <path d="M1243 506V560H177V506" fill="none" stroke="#7c5cff" stroke-width="1.6" marker-end="url(#loop-arrow)"/>
+    <rect x="477" y="546" width="465" height="27" rx="13.5" fill="#ffffff"/>
+    <text x="709.5" y="565" font-size="13.2" fill="#6244e3" text-anchor="middle">next round: the improved student rolls out again</text>
+    <rect x="526" y="590" width="12" height="12" rx="2" fill="#0d9488"/>
+    <text x="545" y="601" font-size="12.5" fill="#5c6072">student tokens</text>
+    <rect x="683" y="590" width="12" height="12" rx="2" fill="#7c5cff"/>
+    <text x="702" y="601" font-size="12.5" fill="#5c6072">teacher tokens</text>
+  </g>
+</svg>

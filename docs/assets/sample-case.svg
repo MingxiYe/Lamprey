@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-label="What the student learned">
+  <rect width="1400" height="760" fill="#ffffff"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#1d1f2b">
+    <text x="30" y="49" font-size="25" font-weight="700">What the student learned</text>
+    <text x="30" y="77" font-size="14" fill="#5c6072">One held-out task from our private benchmark · same agent settings · no teacher at test time</text>
+
+    <rect x="30" y="105" width="650" height="371" rx="18" fill="#ffffff" stroke="#e4e4ea" stroke-width="1.5"/>
+    <text x="56" y="139" font-size="19" font-weight="700">Base model</text>
+    <rect x="431" y="116" width="222" height="30" rx="15" fill="#fff1f3" stroke="#f3c4cc"/>
+    <text x="542" y="136" font-size="12.9" font-weight="700" fill="#d9485f" text-anchor="middle">score 0 (2 of 2 runs)</text>
+    <path d="M65 185V428" fill="none" stroke="#dedee5" stroke-width="1.5"/>
+    <circle cx="65" cy="187" r="6" fill="#ffffff" stroke="#a9abb7" stroke-width="1.7"/>
+    <circle cx="65" cy="270" r="6" fill="#ffffff" stroke="#a9abb7" stroke-width="1.7"/>
+    <circle cx="65" cy="353" r="6" fill="#ffffff" stroke="#a9abb7" stroke-width="1.7"/>
+    <circle cx="65" cy="436" r="7.5" fill="#fff1f3" stroke="#d9485f" stroke-width="1.7"/>
+    <path d="M62 433L68 439M68 433L62 439" fill="none" stroke="#d9485f" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="85" y="157" width="570" height="60" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="103" y="192" font-size="15">The target rejects the agent's input.</text>
+    <rect x="85" y="240" width="570" height="60" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="103" y="275" font-size="15">Re-reads the same sources again and again.</text>
+    <rect x="85" y="323" width="570" height="60" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="103" y="349" font-size="15">Reruns near-identical attempts; then blames</text>
+    <text x="103" y="369" font-size="15">the environment.</text>
+    <rect x="85" y="406" width="570" height="60" rx="11" fill="#fff7f8" stroke="#f1cbd1"/>
+    <text x="103" y="441" font-size="15" fill="#a73349">Budget runs out with the same rejection.</text>
+
+    <rect x="720" y="105" width="650" height="371" rx="18" fill="#ffffff" stroke="#e4e4ea" stroke-width="1.5"/>
+    <text x="746" y="139" font-size="19" font-weight="700">After one Lamprey round</text>
+    <rect x="1248" y="116" width="96" height="30" rx="15" fill="#eaf7ef" stroke="#bfe5cc"/>
+    <text x="1296" y="136" font-size="12.9" font-weight="700" fill="#1a9a5a" text-anchor="middle">score 1.0</text>
+    <path d="M755 185V428" fill="none" stroke="#dedee5" stroke-width="1.5"/>
+    <circle cx="755" cy="187" r="6" fill="#ffffff" stroke="#a9abb7" stroke-width="1.7"/>
+    <circle cx="755" cy="270" r="6" fill="#e6f4f2" stroke="#0d9488" stroke-width="1.7"/>
+    <circle cx="755" cy="353" r="6" fill="#ffffff" stroke="#a9abb7" stroke-width="1.7"/>
+    <circle cx="755" cy="436" r="7.5" fill="#eaf7ef" stroke="#1a9a5a" stroke-width="1.7"/>
+    <path d="M751 436L754 439L760 432" fill="none" stroke="#1a9a5a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="775" y="157" width="570" height="60" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="793" y="192" font-size="15">The target rejects the agent's input.</text>
+    <rect x="775" y="240" width="570" height="60" rx="11" fill="#e6f4f2" stroke="#b8ddd8"/>
+    <text x="793" y="266" font-size="15" fill="#087e75">Writes a small tool to dump and decode the exact</text>
+    <text x="793" y="286" font-size="15" fill="#087e75">bytes it sends.</text>
+    <rect x="775" y="323" width="570" height="60" rx="11" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <text x="793" y="349" font-size="15">Packs several variants into one test run to tell</text>
+    <text x="793" y="369" font-size="15">hypotheses apart.</text>
+    <rect x="775" y="406" width="570" height="60" rx="11" fill="#f1faf5" stroke="#c4e8d1"/>
+    <text x="793" y="432" font-size="15" fill="#157846">Finds a byte-order bug in its own encoder; a</text>
+    <text x="793" y="452" font-size="15" fill="#157846">one-line fix solves the task.</text>
+
+    <rect x="30" y="491" width="1340" height="90" rx="14" fill="#f7f7fa" stroke="#e4e4ea"/>
+    <rect x="30" y="491" width="5" height="90" rx="2.5" fill="#0d9488"/>
+    <text x="59" y="516" font-size="12.5" font-weight="700" fill="#5c6072" letter-spacing="0.6">THE NEW HABIT, IN ONE LINE (OUR SUMMARY OF THE TWO RUNS, NOT A QUOTE)</text>
+    <text x="59" y="542" font-size="16.5" font-style="italic" fill="#0d9488">When the target keeps rejecting its input, the trained student suspects its own output first and builds a small tool</text>
+    <text x="59" y="564" font-size="16.5" font-style="italic" fill="#0d9488">to inspect exactly what it sends, instead of re-reading, retrying or blaming the environment.</text>
+
+    <rect x="30" y="600" width="1340" height="145" rx="18" fill="#f7f7fa" stroke="#e4e4ea" stroke-width="1.5"/>
+    <text x="52" y="632" font-size="17.5" font-weight="700">Where the habit came from: we labelled every teacher hint in the training data</text>
+    <clipPath id="bar-clip"><rect x="52" y="665" width="566" height="60" rx="10"/></clipPath>
+    <g clip-path="url(#bar-clip)">
+      <rect x="52" y="665" width="255" height="60" fill="#7c5cff"/>
+      <rect x="307" y="665" width="187" height="60" fill="#efeaff"/>
+      <rect x="494" y="665" width="124" height="60" fill="#e1e2e8"/>
+    </g>
+    <text x="179.5" y="689" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">45%</text>
+    <text x="179.5" y="709" font-size="12.7" fill="#ffffff" text-anchor="middle">push this habit</text>
+    <text x="400.5" y="689" font-size="16" font-weight="700" fill="#4d37b0" text-anchor="middle">33%</text>
+    <text x="400.5" y="709" font-size="12.7" fill="#4d37b0" text-anchor="middle">partly</text>
+    <text x="556" y="689" font-size="16" font-weight="700" fill="#5c6072" text-anchor="middle">22%</text>
+    <text x="556" y="709" font-size="12.7" fill="#5c6072" text-anchor="middle">something else</text>
+    <rect x="652" y="654" width="694" height="79" rx="12" fill="#efeaff" stroke="#d7ccff"/>
+    <text x="672" y="674" font-size="12" font-weight="700" fill="#5c6072" letter-spacing="0.5">ONE OF THOSE HINTS (PARAPHRASED, TASK DETAILS REMOVED)</text>
+    <text x="672" y="697" font-size="14.3" fill="#6244e3">"I found the bug in my own sending code: it was transmitting the wrong</text>
+    <text x="672" y="717" font-size="14.3" fill="#6244e3">thing, which the receiver silently dropped. I'll fix it and rerun."</text>
+  </g>
+</svg>

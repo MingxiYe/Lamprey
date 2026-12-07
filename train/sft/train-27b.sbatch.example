@@ -1,0 +1,35 @@
+#!/bin/bash
+# Generic Slurm template: SFT of a 27B-class model on one 8-GPU node (TP=4 x PP=2, fp16 compute with fp32 master
+# weights / Adam, CPU-offloaded optimizer, full recompute, 256K-token samples, one sample per micro-batch).
+# Fill in the ${VARS} for your cluster (partition/account lines go in your own copy), then: sbatch train-27b.sbatch.example
+#
+# Required env at submit time:
+#   SLIME_IMG   container image with slime + Megatron-LM (Pyxis/Enroot image reference or squashfs path)
+#   REPO        checkout of this repository (contains train/sft)
+#   MODEL       HF snapshot of the model;  MODEL_ARGS  slime scripts/models/<arch>.sh
+#   SFT_DATA_ROOT  sample root;  PROMPT_DATA  prompts file from make_prompts.py or plan_steps.py
+#   RUN         fresh output directory
+#   NUM_STEPS   optimizer steps in the prompts file
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --gpus-per-node=8
+#SBATCH --exclusive
+#SBATCH --mem=0
+#SBATCH -t 24:00:00
+#SBATCH -J sft-27b
+#SBATCH -o sft-%j.log
+set -uo pipefail
+: "${SLIME_IMG:?}" "${REPO:?}" "${MODEL:?}" "${MODEL_ARGS:?}" "${SFT_DATA_ROOT:?}" "${PROMPT_DATA:?}" "${RUN:?}" "${NUM_STEPS:?}"
+export LR=${LR:?set LR (no default)}
+export NUM_GPUS=8 TP=4 PP=2 DECODER_LAST_LAYERS=30 OPT_OFFLOAD=1 PRECISION=fp16 LOSS_SCALE=0.0625
+export BATCH=${BATCH:-8} SHUFFLE=0 DYNAMIC=0 MIN_LR=${MIN_LR:-0} WARMUP=${WARMUP:-0}
+export SAVE_HF=1 SAVE_INTERVAL=${SAVE_INTERVAL:-$NUM_STEPS}
+export MODEL MODEL_ARGS SFT_DATA_ROOT PROMPT_DATA RUN NUM_STEPS
+# allocator setting that limits GPU memory fragmentation on long sequences
+export PYTORCH_CUDA_ALLOC_CONF=${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}
+mkdir -p "$RUN/logs"
+
+srun --container-image="$SLIME_IMG" --no-container-mount-home --container-writable \
+     --container-mounts="${REPO}:/repo:ro,${MODEL}:${MODEL}:ro,${SFT_DATA_ROOT}:${SFT_DATA_ROOT}:ro,${RUN}:${RUN}" \
+     --container-workdir=/repo \
+     bash /repo/train/sft/train.sh
